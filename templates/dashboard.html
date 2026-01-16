@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Authentication System{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="navbar">
+        <div class="nav-brand">
+            <h2>Authentication System</h2>
+        </div>
+        <div class="nav-user">
+            <span class="welcome-message">Welcome, <strong>{{ username }}</strong>!</span>
+            <a href="{% url 'logout' %}" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+    
+    <div class="dashboard-content">
+        <div class="dashboard-card">
+            <h1>Dashboard</h1>
+            
+            <div class="user-info">
+                <h3>User Information</h3>
+                <table class="info-table">
+                    <tr>
+                        <td><strong>Username:</strong></td>
+                        <td>{{ username }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email:</strong></td>
+                        <td>{{ email }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Account Status:</strong></td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="dashboard-footer">
+                <p>You are securely logged in to the authentication system.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
